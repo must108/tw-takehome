@@ -1,0 +1,17 @@
+export const stocks = [
+  { symbol: "AAPL", name: "Apple", exchange: "NASDAQ", domain: "apple.com" },
+  { symbol: "AMD", name: "Advanced Micro Devices", exchange: "NASDAQ", domain: "amd.com" },
+  { symbol: "AMZN", name: "Amazon", exchange: "NASDAQ", domain: "amazon.com" },
+  { symbol: "CAT", name: "Caterpillar", exchange: "NYSE", domain: "caterpillar.com" },
+  { symbol: "COST", name: "Costco Wholesale", exchange: "NASDAQ", domain: "costco.com" },
+  { symbol: "GOOGL", name: "Alphabet", exchange: "NASDAQ", domain: "abc.xyz" },
+  { symbol: "IBM", name: "IBM", exchange: "NYSE", domain: "ibm.com" },
+  { symbol: "JPM", name: "JPMorgan Chase", exchange: "NYSE", domain: "jpmorganchase.com" },
+  { symbol: "KO", name: "Coca-Cola", exchange: "NYSE", domain: "coca-colacompany.com" },
+  { symbol: "META", name: "Meta Platforms", exchange: "NASDAQ", domain: "meta.com" },
+  { symbol: "MSFT", name: "Microsoft", exchange: "NASDAQ", domain: "microsoft.com" },
+  { symbol: "NFLX", name: "Netflix", exchange: "NASDAQ", domain: "netflix.com" },
+  { symbol: "NVDA", name: "NVIDIA", exchange: "NASDAQ", domain: "nvidia.com" },
+  { symbol: "TSLA", name: "Tesla", exchange: "NASDAQ", domain: "tesla.com" },
+  { symbol: "V", name: "Visa", exchange: "NYSE", domain: "visa.com" },
+];
