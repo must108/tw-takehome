@@ -63,6 +63,11 @@ a {
   color: var(--muted);
 }
 
+.page-heading .ticker {
+  margin: 0 0 8px;
+  color: var(--accent);
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -115,6 +120,39 @@ tbody th {
   background: #ecebe8;
 }
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 0 48px;
+  padding: 24px;
+  background: var(--white);
+}
+
+dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+dd {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.history h2 {
+  margin-bottom: 16px;
+}
+
+.history :is(th, td):not(:first-child) {
+  text-align: right;
+}
+
 @media (max-width: 600px) {
   .shell {
     padding: 32px 16px;
@@ -122,6 +160,13 @@ tbody th {
 
   h1 {
     font-size: 32px;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 32px;
   }
 
   .stock-link {
@@ -134,4 +179,7 @@ tbody th {
     padding-inline: 8px;
   }
 
+  .history table {
+    font-size: 14px;
+  }
 }
