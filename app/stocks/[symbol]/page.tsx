@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOverview, getPrices, RATE_LIMIT_MESSAGE } from "@/lib/alpha-vantage";
+import { StockLogo } from "@/app/stock-logo";
 import { stocks } from "@/lib/stocks";
 
 const number = new Intl.NumberFormat("en-US");
@@ -50,7 +51,10 @@ export default async function StockPage({ params }: PageProps<"/stocks/[symbol]"
     <main className="shell">
       <Link href="/" className="back-link">Browse stocks</Link>
       <header className="page-heading">
-        <p className="ticker">{stock.symbol}</p>
+        <div className="company-mark">
+          <StockLogo domain={stock.domain} />
+          <p className="ticker">{stock.symbol}</p>
+        </div>
         <h1>{company?.Name ? display(company.Name) : stock.name}</h1>
         {company && <p>{display(company.Description)}</p>}
       </header>

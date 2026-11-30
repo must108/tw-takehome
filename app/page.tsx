@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StockLogo } from "./stock-logo";
 import { stocks } from "@/lib/stocks";
 
 export default function Home() {
@@ -17,10 +18,11 @@ export default function Home() {
           </tr>
         </thead>
         <tbody>
-          {stocks.map(({ symbol, name, exchange }) => (
+          {stocks.map(({ symbol, name, exchange, domain }) => (
             <tr key={symbol}>
               <th scope="row">
                 <Link href={`/stocks/${symbol}`} prefetch={false} className="stock-link">
+                  <StockLogo domain={domain} />
                   <span className="ticker">{symbol}</span>
                   <span>{name}</span>
                 </Link>
