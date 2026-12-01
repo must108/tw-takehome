@@ -1,36 +1,17 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stock Directory
 
-## Getting Started
+A Next.js App Router application for browsing 15 U.S. stocks. Alpha Vantage supplies company profiles and the latest 100 daily trading sessions.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install dependencies with `pnpm install --frozen-lockfile`.
+2. Create a `.env` file beside `package.json` and set `ALPHA_VANTAGE_API_KEY` to your [Alpha Vantage key](https://www.alphavantage.co/support/#api-key).
+3. Run `pnpm dev` and open [localhost:3000](http://localhost:3000).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run `pnpm lint` and `pnpm build` to check the project.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Alpha Vantage lists [Company Overview](https://www.alphavantage.co/documentation/#company-overview) as premium and [compact daily prices](https://www.alphavantage.co/documentation/#daily) as available to free keys. If your key only supports prices, the price history still loads and the company overview is hidden. Missing fields in a successful overview response show N/A.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Daily change compares each close with the previous trading session. The oldest available row shows N/A because its previous close falls outside the API response. The API key stays on the server, and opening the directory does not use any API calls.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Company marks use public website favicons served by Google.

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOverview, getPrices, RATE_LIMIT_MESSAGE } from "@/lib/alpha-vantage";
 import { StockLogo } from "@/app/stock-logo";
+import { PriceChart } from "./price-chart";
 import { stocks } from "@/lib/stocks";
 
 const number = new Intl.NumberFormat("en-US");
@@ -77,6 +78,7 @@ export default async function StockPage({ params }: PageProps<"/stocks/[symbol]"
       {history.prices && history.prices.length > 0 && (
         <section className="history" aria-labelledby="history-heading">
           <h2 id="history-heading">Price history</h2>
+          <PriceChart prices={history.prices} formatPrice={formatPrice} />
           <table aria-labelledby="history-heading">
             <thead>
               <tr>
